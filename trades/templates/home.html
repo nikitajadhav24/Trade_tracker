@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+    }
+
+    .box {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    th {
+      background: #1f3a5f;
+      color: white;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .btn {
+      background: #1f6feb;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    form {
+      display: inline;
+    }
+
+    button {
+      background: #d9363e;
+      color: white;
+      border: 0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <div class="top" style="align-items: center;">
+      <h1>My Trade Tracker</h1>
+      <form method="post" action="/logout/">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+      </form>
+    </div>
+    <div class="top">
+      <a class="btn" href="/add/">+ Add Trade</a>
+      <a class="btn" href="/about/">About</a>
+    </div>
+
+    <table>
+      <tr>
+        <th>Stock</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+      {% for trade in trades %}
+      <tr>
+        <td>{{ trade.stock }}</td>
+        <td>{{ trade.qty }}</td>
+        <td>₹{{ trade.price }}</td>
+        <td>
+          <a href="/edit/{{ trade.id }}/">Edit</a>
+          <form method="post" action="/delete/{{ trade.id }}/">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4">No trades yet.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+
+</html>
